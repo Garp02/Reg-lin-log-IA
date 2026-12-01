@@ -1,0 +1,134 @@
+/* ===== Paleta: noche en el desierto de Arrakis =====
+   Contraste WCAG sobre --c-bg / --c-surface: text 12.8 / 11.3, muted 7.5 / 6.7, lin 8.1 / 7.2,
+   log 6.5 / 5.8, ok 8.0 / 7.1, err 6.5 / 5.8, warn 9.9 / 8.7. Terracotta y umber solo en bordes. */
+:root {
+  --c-bg: #1A120B;          /* noche del desierto */
+  --c-surface: #2A1D12;     /* tarjetas */
+  --c-surface-2: #36261A;   /* tarjetas resaltadas */
+  --c-border: #8C5A2B;      /* Deep Umber */
+  --c-border-soft: #4A3320;
+  --c-grid: #3A2818;        /* rejillas de gráficas */
+  --c-text: #F0D2A8;        /* Pale Sand */
+  --c-strong: #FFF4E3;
+  --c-muted: #BFA07E;
+  --c-lin: #D9A066;         /* Warm Ochre: regresión lineal */
+  --c-log: #5B9AF7;         /* azul especia: logística y ojos Ibad */
+  --c-log-line: #3B82F6;
+  --c-accent: #B9773F;      /* Terracotta */
+  --c-ok: #8DB580;          /* verde apagado: aciertos */
+  --c-err: #D98273;         /* rojo apagado: errores */
+  --c-warn: #E2B84F;        /* dorado: advertencias */
+  --c-code-bg: #130D08;
+  --slidev-theme-primary: #D9A066;
+}
+
+.slidev-layout {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: 2rem 3.2rem 2.4rem;
+}
+
+/* ===== Tipografía ===== */
+.slidev-layout h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+  color: var(--c-strong);
+}
+.slidev-layout h1 + p { opacity: 1; color: var(--c-muted); margin-top: -0.5rem; }
+.slidev-layout h2 { font-size: 1.2rem; font-weight: 700; color: var(--c-text); }
+.slidev-layout h3 { font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+.slidev-layout p, .slidev-layout li { font-size: 1rem; line-height: 1.5; }
+.slidev-layout strong { color: var(--c-strong); }
+.slidev-layout a { color: var(--c-lin); }
+
+/* Acentos de color reutilizables */
+.lin { color: var(--c-lin); }
+.log { color: var(--c-log); }
+.ok { color: var(--c-ok); }
+.err { color: var(--c-err); }
+.warn { color: var(--c-warn); }
+.accent { color: var(--c-accent); }
+.muted { color: var(--c-muted); }
+
+.kicker {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--c-lin); margin-bottom: 0.4rem;
+}
+.kicker.log { color: var(--c-log); }
+.kicker.ok { color: var(--c-ok); }
+
+/* Tarjetas */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+}
+.card h3 { margin: 0 0 0.4rem; }
+.card p, .card li { font-size: 0.85rem; }
+
+/* Pasos de una derivación (v-click) */
+.paso { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.5rem; align-items: baseline; margin: 0.15rem 0; }
+.paso > .n {
+  width: 1.3rem; height: 1.3rem; border-radius: 50%; display: grid; place-items: center;
+  font-size: 0.68rem; font-weight: 700; color: var(--c-bg); background: var(--c-lin);
+}
+.paso.p-log > .n { background: var(--c-log); }
+.paso > :not(.n) { grid-column: 2; }
+.paso .katex-display { margin: 0.1rem 0 !important; text-align: left; }
+.paso .katex-display > .katex { text-align: left; }
+.paso p { margin: 0; font-size: 0.85rem; }
+
+/* Tablas */
+.slidev-layout table { font-size: 0.8rem; border-collapse: collapse; width: 100%; }
+.slidev-layout th { color: var(--c-muted); font-weight: 600; text-align: left; border-bottom: 1px solid var(--c-border); }
+.slidev-layout td { border-bottom: 1px solid var(--c-border-soft); font-variant-numeric: tabular-nums; }
+.slidev-layout th, .slidev-layout td { padding: 0.28rem 0.55rem; }
+.slidev-layout table.compact, .slidev-layout .compact table { font-size: 0.72rem; }
+.slidev-layout table.compact th, .slidev-layout table.compact td,
+.slidev-layout .compact th, .slidev-layout .compact td { padding: 0.18rem 0.45rem; }
+
+/* Código */
+.slidev-code { font-size: 0.84rem !important; line-height: 1.5 !important; border-radius: 10px !important; }
+.slidev-code-wrapper { margin: 0.4rem 0 !important; }
+.shiki-container, .slidev-code { background: var(--c-code-bg) !important; }
+.slidev-layout :not(pre) > code { background: var(--c-surface); color: var(--c-lin); padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.88em; }
+
+/* KaTeX */
+.katex { font-size: 1.1em; }
+.katex-display { margin: 0.5rem 0; }
+
+/* Portada y secciones */
+.slidev-layout.cover, .slidev-layout.section {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(217, 160, 102, 0.20), transparent 55%),
+    radial-gradient(ellipse at 88% 88%, rgba(59, 130, 246, 0.16), transparent 50%),
+    linear-gradient(180deg, transparent 70%, rgba(185, 119, 63, 0.18)),
+    var(--c-bg);
+}
+.slidev-layout.cover h1 { font-size: 3.4rem; line-height: 1.05; }
+.slidev-layout.section h1 { font-size: 2.8rem; }
+.slidev-layout.section .num { font-size: 5rem; font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px var(--c-lin); line-height: 1; }
+
+/* Revelados progresivos más discretos */
+.slidev-vclick-target { transition: opacity 0.35s ease, transform 0.35s ease; }
+.slidev-vclick-hidden { transform: translateY(6px); }
+
+/* Párrafos markdown dentro de contenedores HTML heredan el tamaño del contenedor */
+.slidev-layout .text-sm p, .slidev-layout .text-xs p, .slidev-layout .card p { font-size: inherit; margin: 0.25rem 0; }
+.slidev-layout .muted p { color: var(--c-muted); }
+
+/* Controles de formulario dentro de las gráficas */
+.slidev-layout select, .slidev-layout input[type=range] { accent-color: var(--c-lin); }
+.slidev-layout select { background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-border); border-radius: 4px; padding: 0 0.3rem; }
+.btn { background: var(--c-lin); color: var(--c-bg); font-weight: 700; border-radius: 6px; padding: 0.15rem 0.7rem; }
+.btn.log { background: var(--c-log); }
+.btn.ghost { background: transparent; color: var(--c-text); border: 1px solid var(--c-border); }
+
+/* Tamaños utilitarios aplicados directamente a <p> */
+.slidev-layout p.text-xs { font-size: 0.75rem; line-height: 1.4; }
+.slidev-layout p.text-sm { font-size: 0.875rem; line-height: 1.45; }

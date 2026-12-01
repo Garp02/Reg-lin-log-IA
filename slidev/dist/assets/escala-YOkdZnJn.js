@@ -1,0 +1,1 @@
+function e(e,t=5){let n=e/t,r=10**Math.floor(Math.log10(n)),i=[1,2,2.5,5,10].map(e=>e*r).find(e=>e>=n),a=Math.ceil(e/i)*i;return{max:a,ticks:Array.from({length:Math.round(a/i)+1},(e,t)=>+(t*i).toFixed(10))}}function t(e){return Math.round(e).toString().replace(/\B(?=(\d{3})+(?!\d))/g,` `)}export{t as n,e as t};
