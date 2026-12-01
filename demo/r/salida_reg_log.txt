@@ -1,0 +1,166 @@
+
+==============================================================================
+LOGÍSTICA | summary(glm)
+==============================================================================
+
+Call:
+glm(formula = formula_log, family = binomial(link = "logit"), 
+    data = censo)
+
+Coefficients:
+                                Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                    -4.828643   0.714710  -6.756 1.42e-11 ***
+edad                           -0.001356   0.008672  -0.156   0.8757    
+anios_arrakis                   0.118683   0.012925   9.183  < 2e-16 ***
+especia_mg_dia                  0.269173   0.027964   9.626  < 2e-16 ***
+agua_l_dia                      0.029910   0.092915   0.322   0.7475    
+horas_sol                      -0.054002   0.044817  -1.205   0.2282    
+grupoAtreides                  -0.006077   0.496040  -0.012   0.9902    
+grupoBene Gesserit             -1.337204   0.531599  -2.515   0.0119 *  
+grupoCofradía-Agente            0.548589   0.448817   1.222   0.2216    
+grupoCofradía-Navegante         1.027735   0.520160   1.976   0.0482 *  
+grupoHarkonnen                 -0.150491   0.441208  -0.341   0.7330    
+grupoImperial                   0.276329   0.479747   0.576   0.5646    
+grupoTleilaxu-Baila Caras       1.264430   0.513706   2.461   0.0138 *  
+grupoTleilaxu-Ghola            -0.215867   0.528973  -0.408   0.6832    
+planeta_natalCaladan           -0.024524   0.550983  -0.045   0.9645    
+planeta_natalGiedi Prime       -0.060094   0.532933  -0.113   0.9102    
+planeta_natalIx                 0.037067   0.522421   0.071   0.9434    
+planeta_natalKaitain           -0.571697   0.547822  -1.044   0.2967    
+planeta_natalTleilax           -0.174001   0.545541  -0.319   0.7498    
+planeta_natalWallach IX         0.584841   0.568631   1.029   0.3037    
+ocupacionErudito               -0.040271   0.292882  -0.137   0.8906    
+ocupacionMilitar                0.058007   0.291171   0.199   0.8421    
+ocupacionServicio               0.176733   0.305039   0.579   0.5623    
+ocupacionTrabajador de especia  1.614060   0.318082   5.074 3.89e-07 ***
+destiltrajeSi                  -0.159230   0.281181  -0.566   0.5712    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 2755.2  on 2199  degrees of freedom
+Residual deviance: 1110.7  on 2175  degrees of freedom
+AIC: 1160.7
+
+Number of Fisher Scoring iterations: 6
+
+
+==============================================================================
+PROPIA (GD) vs glm vs VERDADEROS
+==============================================================================
+                               verdadero  propia     glm dif_abs err_est p_valor en_IC95
+(Intercept)                        -5.20 -4.8286 -4.8286       0  0.7147  0.0000    TRUE
+edad                                0.00 -0.0014 -0.0014       0  0.0087  0.8757    TRUE
+anios_arrakis                       0.12  0.1187  0.1187       0  0.0129  0.0000    TRUE
+especia_mg_dia                      0.30  0.2692  0.2692       0  0.0280  0.0000    TRUE
+agua_l_dia                          0.00  0.0299  0.0299       0  0.0929  0.7475    TRUE
+horas_sol                           0.00 -0.0540 -0.0540       0  0.0448  0.2282    TRUE
+grupoAtreides                       0.00 -0.0061 -0.0061       0  0.4960  0.9902    TRUE
+grupoBene Gesserit                 -1.20 -1.3372 -1.3372       0  0.5316  0.0119    TRUE
+grupoCofradía-Agente                0.00  0.5486  0.5486       0  0.4488  0.2216    TRUE
+grupoCofradía-Navegante             1.00  1.0277  1.0277       0  0.5202  0.0482    TRUE
+grupoHarkonnen                      0.00 -0.1505 -0.1505       0  0.4412  0.7330    TRUE
+grupoImperial                       0.00  0.2763  0.2763       0  0.4797  0.5646    TRUE
+grupoTleilaxu-Baila Caras           1.50  1.2644  1.2644       0  0.5137  0.0138    TRUE
+grupoTleilaxu-Ghola                 0.00 -0.2159 -0.2159       0  0.5290  0.6832    TRUE
+planeta_natalCaladan                0.00 -0.0246 -0.0245       0  0.5510  0.9645    TRUE
+planeta_natalGiedi Prime            0.00 -0.0601 -0.0601       0  0.5329  0.9102    TRUE
+planeta_natalIx                     0.00  0.0370  0.0371       0  0.5224  0.9434    TRUE
+planeta_natalKaitain                0.00 -0.5717 -0.5717       0  0.5478  0.2967    TRUE
+planeta_natalTleilax                0.00 -0.1740 -0.1740       0  0.5455  0.7498    TRUE
+planeta_natalWallach IX             0.00  0.5848  0.5848       0  0.5686  0.3037    TRUE
+ocupacionErudito                    0.00 -0.0403 -0.0403       0  0.2929  0.8906    TRUE
+ocupacionMilitar                    0.00  0.0580  0.0580       0  0.2912  0.8421    TRUE
+ocupacionServicio                   0.00  0.1767  0.1767       0  0.3050  0.5623    TRUE
+ocupacionTrabajador de especia      1.30  1.6141  1.6141       0  0.3181  0.0000    TRUE
+destiltrajeSi                       0.00 -0.1592 -0.1592       0  0.2812  0.5712    TRUE
+            propia_gd glm_irls
+Iteraciones      3728        6
+Tiempo (ms)       827       NA
+
+Máxima diferencia propia vs glm: 4.22e-05 
+
+==============================================================================
+ODDS RATIOS E IC 95 % (Wald)
+==============================================================================
+                                   OR  2.5 % 97.5 %
+(Intercept)                    0.0080 0.0020 0.0325
+edad                           0.9986 0.9818 1.0158
+anios_arrakis                  1.1260 1.0978 1.1549
+especia_mg_dia                 1.3089 1.2391 1.3826
+agua_l_dia                     1.0304 0.8588 1.2362
+horas_sol                      0.9474 0.8678 1.0344
+grupoAtreides                  0.9939 0.3760 2.6278
+grupoBene Gesserit             0.2626 0.0926 0.7443
+grupoCofradía-Agente           1.7308 0.7181 4.1714
+grupoCofradía-Navegante        2.7947 1.0083 7.7464
+grupoHarkonnen                 0.8603 0.3623 2.0427
+grupoImperial                  1.3183 0.5148 3.3757
+grupoTleilaxu-Baila Caras      3.5411 1.2938 9.6918
+grupoTleilaxu-Ghola            0.8058 0.2858 2.2725
+planeta_natalCaladan           0.9758 0.3314 2.8731
+planeta_natalGiedi Prime       0.9417 0.3313 2.6763
+planeta_natalIx                1.0378 0.3727 2.8892
+planeta_natalKaitain           0.5646 0.1929 1.6520
+planeta_natalTleilax           0.8403 0.2884 2.4479
+planeta_natalWallach IX        1.7947 0.5888 5.4703
+ocupacionErudito               0.9605 0.5410 1.7053
+ocupacionMilitar               1.0597 0.5989 1.8752
+ocupacionServicio              1.1933 0.6563 2.1697
+ocupacionTrabajador de especia 5.0232 2.6929 9.3698
+destiltrajeSi                  0.8528 0.4915 1.4798
+
+==============================================================================
+AJUSTE GLOBAL
+==============================================================================
+                              valor
+Devianza nula              2755.202
+Devianza residual          1110.709
+AIC                        1160.709
+Iteraciones Fisher scoring    6.000
+Analysis of Deviance Table
+
+Model 1: ojos_ibad ~ 1
+Model 2: ojos_ibad ~ edad + anios_arrakis + especia_mg_dia + agua_l_dia + 
+    horas_sol + grupo + planeta_natal + ocupacion + destiltraje
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1      2199     2755.2                          
+2      2175     1110.7 24   1644.5 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+==============================================================================
+MÉTRICAS | umbral 0.5, en la muestra de ajuste
+==============================================================================
+    Pred
+Real    0    1
+   0 1403   95
+   1  131  571
+                         valor
+Exactitud               0.8973
+Línea base              0.6809
+Precisión               0.8574
+Recall                  0.8134
+ROC-AUC                 0.9513
+Precisión promedio (AP) 0.9199
+
+==============================================================================
+CONFUSIÓN | grupo solo vs modelo completo (referencia: Fremen)
+==============================================================================
+                          solo_grupo   p_solo completo p_completo verdadero
+grupoAtreides                -4.2290 6.91e-46  -0.0061     0.9900       0.0
+grupoBene Gesserit           -4.2091 1.26e-29  -1.3372     0.0119      -1.2
+grupoCofradía-Agente         -1.8898 5.47e-20   0.5486     0.2220       0.0
+grupoCofradía-Navegante       0.3786 1.36e-01   1.0277     0.0482       1.0
+grupoHarkonnen               -3.4090 1.29e-53  -0.1505     0.7330       0.0
+grupoImperial                -3.7969 1.29e-36   0.2763     0.5650       0.0
+grupoTleilaxu-Baila Caras    -2.9167 1.51e-28   1.2644     0.0138       1.5
+grupoTleilaxu-Ghola          -3.4791 2.20e-28  -0.2159     0.6830       0.0
+
+==============================================================================
+VISTA UNIVARIADA | ojos_ibad ~ especia_mg_dia
+==============================================================================
+                  propia       glm
+(Intercept)    -2.769699 -2.769701
+especia_mg_dia  0.348915  0.348916
